@@ -1,6 +1,6 @@
 """Heater control for the GHU-2 greenhouse (percent power, 0 to 100).
 
-Owner: <name>
+Owner: <Ryan Weber>
 """
 from .helpers import _clamp
 KI = 0.003

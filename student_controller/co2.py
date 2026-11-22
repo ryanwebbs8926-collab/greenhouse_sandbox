@@ -1,6 +1,6 @@
 """CO2 valve control for the GHU-2 greenhouse (percent open, 0 to 100).
 
-Owner: <name>
+Owner: <Ryan Weber>
 """
 from .helpers import _clamp
 import math
@@ -15,11 +15,13 @@ def control_co2(readings, setpoints, dt, state) -> float:
         co2 = (co2_k30+co2_scd41)/2
     
 
-    if co2 < 850:
-        output = 20
-    elif  850 <= co2 < 900:
+    if co2 < 830:
+        output = 10
+    elif co2 < 850:
         output = 5
-    elif co2 >= 900:
+    elif  850 <= co2 < 870:
+        output = 2
+    elif co2 >= 870:
         output = 0
     elif co2_k30 >=1000 or co2_scd41 >1000:
         output = 0
