@@ -11,7 +11,7 @@ def control_leds(readings, setpoints, dt, state) -> float:
         output = 0.0
     else:
         light= readings.par_umol_m2_s-old*3
-        output = (300-light)/3
+        output = (250-light)/3
 
     
     return _clamp(output, 0.0, 100.0)
