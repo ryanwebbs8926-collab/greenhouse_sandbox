@@ -40,10 +40,10 @@ def control_co2(readings, setpoints, dt, state) -> float:
     middle = 850
     high = 870
     
-    if using_scd41:
+    """if using_scd41:
         low = 880
         middle = 900
-        high = 920
+        high = 920"""
 
     if estimate < low:
         return 10.0
