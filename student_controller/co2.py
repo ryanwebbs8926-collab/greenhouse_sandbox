@@ -23,7 +23,7 @@ def control_co2(readings, setpoints, dt, state) -> float:
     state["co2_k30_repeats"] = repeats
 
     backup_offset = state.get("co2_backup_offset", 0.0)
-    # using_scd41 = False. This was a tuning variable that we decided not to continue with.
+    using_scd41 = False
     if k30_valid and repeats < FREEZE_REPEATS:
         estimate = k30
         if scd41_valid and repeats == 0:
@@ -32,7 +32,7 @@ def control_co2(readings, setpoints, dt, state) -> float:
             state["co2_backup_offset"] = backup_offset
     elif scd41_valid:
         estimate = scd41 - backup_offset
-        # using_scd41 = True
+        using_scd41 = True
     else:
         return 0.0
 
@@ -40,10 +40,10 @@ def control_co2(readings, setpoints, dt, state) -> float:
     middle = 850
     high = 870
     
-    """if using_scd41:
+    if using_scd41:
         low = 880
         middle = 900
-        high = 920"""
+        high = 920
 
     if estimate < low:
         return 10.0
