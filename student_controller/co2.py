@@ -1,6 +1,6 @@
 """Select a CO2 sensor reading and command the GHU-2 valve.
 
-Owner: <Ryan Weber>
+Owner: <Sevin Kwon>
 """
 
 import math
