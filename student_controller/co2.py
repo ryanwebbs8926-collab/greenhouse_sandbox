@@ -7,7 +7,7 @@ import math
 
 
 FREEZE_REPEATS = 2
-BACKUP_OFFSET_GAIN = 0.15
+BACKUP_OFFSET_GAIN = 0.05
 
 
 def control_co2(readings, setpoints, dt, state) -> float:
