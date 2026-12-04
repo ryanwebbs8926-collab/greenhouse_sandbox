@@ -2,9 +2,9 @@
 
 Course      : ENGR 13100
 Assignment  : Team Project M4: Controller Implementation
-Team ID     : <team>
-Author(s)   : <names>
-Actuator owners: heater <name> / LEDs <name> / CO2 valve <name> / pump <name>
+Team ID     : 21
+Author(s)   : Ryan Weber, Tristan Mosley, Sevin Kwon, Yihao Yu
+Actuator owners: heater <Ryan Weber> / LEDs <Ryan Weber> / CO2 valve <Ryan Weber> / pump <Ryan Weber>
 Contributors: <anyone else who helped, including AI tools per your AI Use Log>
 
 Academic Integrity Statement:
