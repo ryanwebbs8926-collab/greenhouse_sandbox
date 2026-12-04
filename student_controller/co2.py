@@ -2,10 +2,13 @@
 
 Owner: <Sevin Kwon>
 """
+
 import math
 
+
 FREEZE_REPEATS = 2
-BACKUP_OFFSET_GAIN = 0.15
+BACKUP_OFFSET_GAIN = 0.05
+
 
 def control_co2(readings, setpoints, dt, state) -> float:
     """Return the valve opening percentage for the current tick."""
@@ -23,7 +26,6 @@ def control_co2(readings, setpoints, dt, state) -> float:
     state["co2_k30_repeats"] = repeats
 
     backup_offset = state.get("co2_backup_offset", 0.0)
-    # using_scd41 = False
     if k30_valid and repeats < FREEZE_REPEATS:
         estimate = k30
         if scd41_valid and repeats == 0:
@@ -32,23 +34,13 @@ def control_co2(readings, setpoints, dt, state) -> float:
             state["co2_backup_offset"] = backup_offset
     elif scd41_valid:
         estimate = scd41 - backup_offset
-        # using_scd41 = True
     else:
         return 0.0
 
-    low = 830
-    middle = 850
-    high = 870
-    
-    """if using_scd41:
-        low = 880
-        middle = 900
-        high = 920"""
-
-    if estimate < low:
+    if estimate < 830:
         return 10.0
-    if estimate < middle:
+    if estimate < 850:
         return 5.0
-    if estimate < high:
+    if estimate < 870:
         return 2.0
     return 0.0
